@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURORA · Panel de proveedores</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#14171f;--mu:#6b7280;--bd:#e3e6ec;--pr:#4f46e5;--ok:#10b981;--er:#ef4444}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#181b24;--tx:#e8eaf0;--mu:#9aa1b2;--bd:#2a2f3d}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0}
+h1{font-size:1.1rem;margin:0}main{padding:20px;max-width:1100px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px}
+input,select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+button{cursor:pointer;background:var(--pr);color:#fff;border:0}button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+#login{max-width:340px;margin:12vh auto}#login input{width:100%;margin-bottom:10px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{color:var(--mu);font-size:.8rem;font-weight:600}td input{width:90px}td input.p{width:70px}
+.tag{background:var(--ok);color:#fff;border-radius:6px;padding:2px 7px;font-size:.75rem}.old{color:var(--mu);text-decoration:line-through}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:10px;color:#fff;display:none}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div id="login" class="card">
+  <h1>AURORA · Acceso proveedores</h1><br>
+  <input id="u" placeholder="Usuario" autocomplete="username">
+  <input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password">
+  <button style="width:100%" onclick="login()">Entrar</button>
+</div>
+
+<div id="app" class="hide">
+  <header><h1 id="who"></h1><div class="row"><span id="sync" style="color:var(--mu);font-size:.8rem"></span><button class="g" onclick="cargar()">Actualizar</button><button class="g" onclick="logout()">Salir</button></div></header>
+  <main>
+    <div id="adminBox" class="card hide">
+      <b>Nuevo proveedor</b>
+      <div class="row" style="margin-top:10px">
+        <input id="pn" placeholder="Nombre del proveedor"><input id="pu" placeholder="Usuario"><input id="pp" type="password" placeholder="Contraseña (mín. 8)">
+        <button onclick="crearProv()">Crear</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-bottom:12px"><input id="q" placeholder="Buscar producto…" oninput="pintar()" style="flex:1"><span id="cnt" style="color:var(--mu)"></span></div>
+      <div class="tw"><table><thead><tr><th>ID</th><th>Producto</th><th>Precio (MXN)</th><th>Oferta</th><th>Descuento %</th><th id="thp"></th></tr></thead><tbody id="tb"></tbody></table></div>
+    </div>
+  </main>
+</div>
+<div id="msg"></div>
+
+<script>
+const $=id=>document.getElementById(id);let items=[],provs=[],me=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(action,data={}){const r=await fetch('admin_api.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data})});return r.json()}
+function toast(t,ok=true){const m=$('msg');m.textContent=t;m.style.background=ok?'var(--ok)':'var(--er)';m.style.display='block';setTimeout(()=>m.style.display='none',2200)}
+async function login(){const r=await api('login',{usuario:$('u').value,password:$('pw').value});if(r.status!=='success')return toast(r.message,false);entrar(r.user)}
+async function logout(){await api('logout');location.reload()}
+async function entrar(u){me=u;$('login').classList.add('hide');$('app').classList.remove('hide');
+  $('who').textContent='AURORA · '+u.nombre+(u.rol==='admin'?' (Administrador)':'');
+  if(u.rol==='admin'){$('adminBox').classList.remove('hide');$('thp').textContent='Proveedor'}
+  await cargar();setInterval(()=>{if(!document.activeElement||document.activeElement.tagName!=='INPUT')cargar()},10000)}
+async function cargar(){
+  const r=await api('productos');if(r.status!=='success')return;items=r.items;
+  if(me.rol==='admin'){provs=(await api('proveedores')).items||[]}
+  $('sync').textContent='Sincronizado '+new Date().toLocaleTimeString();pintar()}
+function pintar(){
+  const q=$('q').value.toLowerCase(),list=items.filter(p=>p.nombre.toLowerCase().includes(q));
+  $('cnt').textContent=list.length+' producto(s)';
+  $('tb').innerHTML=list.slice(0,200).map(p=>{
+    const of=p.precio_anterior!==null;
+    const prov=me.rol==='admin'?`<td><select onchange="asignar(${p.id},this.value)"><option value="">— sin asignar —</option>${provs.filter(v=>v.rol==='proveedor').map(v=>`<option value="${v.id_proveedor}" ${v.id_proveedor==p.id_proveedor?'selected':''}>${esc(v.nombre)}</option>`).join('')}</select></td>`:'';
+    return `<tr><td>${p.id}</td><td>${esc(p.nombre)}</td>
+      <td><input id="pr${p.id}" type="number" min="1" value="${Number(p.precio)}"> <button onclick="guardar(${p.id},'precio')">Guardar</button></td>
+      <td>${of?`<span class="tag">EN OFERTA</span> <span class="old">$${Number(p.precio_anterior)}</span> <button class="g" onclick="guardar(${p.id},'quitar')">Quitar</button>`:'—'}</td>
+      <td><input class="p" id="ds${p.id}" type="number" min="1" max="89" placeholder="%"> <button onclick="guardar(${p.id},'descuento')">Aplicar</button></td>${prov}</tr>`}).join('')}
+async function guardar(id,modo){
+  const body={id,modo};if(modo==='precio')body.precio=$('pr'+id).value;if(modo==='descuento')body.porcentaje=$('ds'+id).value;
+  const r=await api('guardar',body);if(r.status!=='success')return toast(r.message,false);toast('Guardado · visible en la tienda en unos segundos');cargar()}
+async function asignar(id,v){const r=await api('asignar',{id,id_proveedor:v});toast(r.status==='success'?'Producto asignado':r.message,r.status==='success');cargar()}
+async function crearProv(){const r=await api('crear_proveedor',{nombre:$('pn').value,usuario:$('pu').value,password:$('pp').value});
+  if(r.status!=='success')return toast(r.message,false);['pn','pu','pp'].forEach(i=>$(i).value='');toast('Proveedor creado');cargar()}
+api('me').then(r=>{if(r.status==='success')entrar(r.user)});
+</script>
+</body>
+</html>
