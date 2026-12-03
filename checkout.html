@@ -14,8 +14,14 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #1e293b; }
-    .font-mono-card { font-family: 'Space Mono', monospace; letter-spacing: 0.12em; }
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      overflow-x: clip;
+      width: 100%;
+    }
+    .font-mono-card { font-family: 'Space Mono', monospace; letter-spacing: 0.1em; }
     .card-scene { perspective: 1000px; }
     .credit-card-inner {
       position: relative; width: 100%; height: 100%;
@@ -37,70 +43,70 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between p-4 sm:p-6 lg:p-10">
+<body class="min-h-screen flex flex-col justify-between p-3 sm:p-6 lg:p-10">
 
   <!-- CABECERA -->
-  <header class="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-slate-200">
+  <header class="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 pb-5 border-b border-slate-200 min-w-0">
     <div class="flex items-center gap-3">
-      <a href="index.html" class="text-2xl font-black tracking-wider text-slate-900 font-['Syne'] uppercase">AURORA<span class="text-red-500">.</span></a>
+      <a href="index.html" class="text-xl sm:text-2xl font-black tracking-wider text-slate-900 font-['Syne'] uppercase">AURORA<span class="text-red-500">.</span></a>
     </div>
 
     <!-- Estado de Usuario -->
-    <div id="user-session-bar" class="flex items-center gap-4 text-sm font-medium">
+    <div id="user-session-bar" class="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-4 text-xs sm:text-sm font-medium w-full sm:w-auto">
       <span id="user-greeting" class="text-slate-600">Comprando como invitado</span>
-      <button onclick="openAuthModal()" id="btn-auth-action" class="bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 transition">
+      <button onclick="openAuthModal()" id="btn-auth-action" class="bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-slate-800 transition">
         Iniciar Sesión / Registro
       </button>
     </div>
   </header>
 
-  <main class="max-w-6xl w-full mx-auto py-8">
+  <main class="max-w-6xl w-full mx-auto py-5 sm:py-8 min-w-0">
     
     <!-- VISTA PRINCIPAL CHECKOUT -->
-    <div id="checkout-view" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div id="checkout-view" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start min-w-0">
       
       <!-- COLUMNA IZQUIERDA: RESUMEN DE COMPRA REAL DE LA TIENDA -->
-      <section class="lg:col-span-5 flex flex-col gap-6">
+      <section class="lg:col-span-5 flex flex-col gap-5 min-w-0">
         
         <!-- Tarjeta 3D Interactiva -->
-        <div id="card-preview-wrapper" class="card-scene w-full aspect-[1.586/1] max-w-[400px] mx-auto select-none">
+        <div id="card-preview-wrapper" class="card-scene w-full aspect-[1.586/1] max-w-[390px] mx-auto select-none">
           <div id="creditCard" class="credit-card-inner shadow-2xl rounded-2xl cursor-pointer" onclick="toggleCardFlip()">
             
             <!-- Frente -->
-            <div class="card-face luxury-card-bg p-6 text-white flex flex-col justify-between border border-white/20 relative">
+            <div class="card-face luxury-card-bg p-4 sm:p-6 text-white flex flex-col justify-between border border-white/20 relative">
               <div class="card-glass-sheen absolute inset-0 pointer-events-none"></div>
               <div class="flex justify-between items-start z-10">
-                <div class="w-11 h-8 rounded bg-amber-300/80 border border-amber-400"></div>
-                <span class="font-bold tracking-widest text-xs uppercase text-slate-300">AURORA BLACK</span>
+                <div class="w-9 h-7 sm:w-11 sm:h-8 rounded bg-amber-300/80 border border-amber-400"></div>
+                <span class="font-bold tracking-widest text-[10px] sm:text-xs uppercase text-slate-300">AURORA BLACK</span>
               </div>
               <div class="z-10 my-auto">
-                <p id="card-display-number" class="font-mono-card text-lg sm:text-xl font-bold tracking-wider text-white">•••• •••• •••• 4242</p>
+                <p id="card-display-number" class="font-mono-card text-sm sm:text-xl font-bold tracking-wider text-white break-all">•••• •••• •••• 4242</p>
               </div>
-              <div class="flex justify-between text-xs z-10 uppercase tracking-wider">
-                <div>
+              <div class="flex justify-between items-end gap-2 text-[10px] sm:text-xs z-10 uppercase tracking-wider">
+                <div class="min-w-0">
                   <span class="text-[9px] text-slate-400 block">Titular</span>
-                  <p id="card-display-name" class="font-bold truncate max-w-[150px]">CLIENTE AURORA</p>
+                  <p id="card-display-name" class="font-bold truncate max-w-[110px] sm:max-w-[150px]">CLIENTE AURORA</p>
                 </div>
-                <div>
+                <div class="shrink-0">
                   <span class="text-[9px] text-slate-400 block">Vence</span>
                   <p id="card-display-expiry" class="font-mono-card font-bold">12/28</p>
                 </div>
-                <span id="card-brand-logo" class="font-black italic text-lg text-white">VISA</span>
+                <span id="card-brand-logo" class="font-black italic text-sm sm:text-lg text-white shrink-0">VISA</span>
               </div>
             </div>
 
             <!-- Reverso -->
-            <div class="card-face card-face-back luxury-card-bg text-white flex flex-col justify-between py-6 border border-white/20 relative">
-              <div class="w-full h-10 bg-black mt-2"></div>
-              <div class="px-6 z-10">
+            <div class="card-face card-face-back luxury-card-bg text-white flex flex-col justify-between py-5 sm:py-6 border border-white/20 relative">
+              <div class="w-full h-8 sm:h-10 bg-black mt-1 sm:mt-2"></div>
+              <div class="px-4 sm:px-6 z-10">
                 <div class="flex items-center">
-                  <div class="h-8 flex-1 bg-white/80 rounded-l"></div>
-                  <div class="h-8 w-12 bg-white text-slate-900 font-mono-card font-bold flex items-center justify-center text-xs rounded-r">
+                  <div class="h-7 sm:h-8 flex-1 bg-white/80 rounded-l"></div>
+                  <div class="h-7 sm:h-8 w-11 sm:w-12 bg-white text-slate-900 font-mono-card font-bold flex items-center justify-center text-xs rounded-r">
                     <span id="card-display-cvc">123</span>
                   </div>
                 </div>
               </div>
-              <div class="px-6 text-[10px] text-slate-400 flex justify-between z-10">
+              <div class="px-4 sm:px-6 text-[10px] text-slate-400 flex justify-between z-10">
                 <span>aurora.store</span>
                 <span>CVV SEGURO</span>
               </div>
@@ -110,26 +116,26 @@
         </div>
 
         <!-- Resumen del Carrito Dinámico -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-          <h2 class="text-xs font-bold tracking-wider uppercase text-slate-400 mb-4">Artículos en tu Pedido</h2>
-          <div id="checkout-cart-items" class="space-y-3 max-h-56 overflow-y-auto pr-2 divide-y divide-slate-100 text-sm">
+        <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm min-w-0">
+          <h2 class="text-xs font-bold tracking-wider uppercase text-slate-400 mb-3">Artículos en tu Pedido</h2>
+          <div id="checkout-cart-items" class="space-y-3 max-h-56 overflow-y-auto pr-1 divide-y divide-slate-100 text-sm">
             <!-- Inyectado dinámicamente -->
           </div>
 
-          <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-sm">
-            <div class="flex justify-between text-slate-600">
+          <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between gap-2 text-slate-600">
               <span>Subtotal</span>
               <span id="summary-subtotal">$0.00 MXN</span>
             </div>
-            <div class="flex justify-between text-emerald-600" id="summary-discount-row" style="display:none;">
+            <div class="flex justify-between gap-2 text-emerald-600" id="summary-discount-row" style="display:none;">
               <span>Descuento cupón</span>
               <span id="summary-discount">-$0.00 MXN</span>
             </div>
-            <div class="flex justify-between text-slate-600">
+            <div class="flex justify-between gap-2 text-slate-600">
               <span>Envío</span>
               <span id="summary-shipping">Calculando...</span>
             </div>
-            <div class="flex justify-between text-lg font-black text-slate-900 pt-2 border-t border-slate-200">
+            <div class="flex justify-between gap-2 text-base sm:text-lg font-black text-slate-900 pt-2 border-t border-slate-200">
               <span>Total a pagar</span>
               <span id="summary-total">$0.00 MXN</span>
             </div>
@@ -139,23 +145,23 @@
       </section>
 
       <!-- COLUMNA DERECHA: DIRECCIÓN DE ENVÍO + MÉTODO DE PAGO -->
-      <section class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 border border-slate-200 shadow-sm space-y-8">
+      <section class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-9 border border-slate-200 shadow-sm space-y-7 min-w-0">
 
         <!-- BLOQUE DE DIRECCIÓN DE ENVÍO A DOMICILIO -->
-        <div id="shipping-section" class="border-b border-slate-200 pb-7">
-          <div class="flex items-center justify-between gap-2 mb-4">
+        <div id="shipping-section" class="border-b border-slate-200 pb-6 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-red-500 block">Paso 1 • Entrega a Domicilio</span>
-              <h2 class="text-lg font-extrabold text-slate-900">Dirección de Envío</h2>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Dirección de Envío</h2>
             </div>
             <button type="button" id="btn-toggle-shipping" onclick="toggleShippingEdit()" class="hidden text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
               <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Modificar dirección
             </button>
           </div>
 
-          <!-- Resumen de Dirección Guardada (cuando está confirmada) -->
-          <div id="shipping-summary-box" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-700 space-y-1.5">
-            <div class="flex justify-between items-start gap-2">
+          <!-- Resumen de Dirección Guardada -->
+          <div id="shipping-summary-box" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-700 space-y-1.5 break-words">
+            <div class="flex flex-wrap justify-between items-start gap-2">
               <p class="font-bold text-slate-900 text-sm" id="ship-sum-recipient">-</p>
               <span class="bg-emerald-100 text-emerald-700 font-bold px-2 py-0.5 rounded-full text-[10px]">Lista para envío</span>
             </div>
@@ -168,50 +174,50 @@
 
           <!-- Formulario de Dirección de Envío -->
           <div id="shipping-form-box" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="min-w-0">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre de quien recibe *</label>
-                <input type="text" id="ship-fullname" required placeholder="Nombre y apellidos" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+                <input type="text" id="ship-fullname" required placeholder="Nombre y apellidos" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Teléfono de contacto *</label>
-                <input type="tel" id="ship-phone" required placeholder="Ej. 833 123 4567" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+                <input type="tel" id="ship-phone" required placeholder="Ej. 833 123 4567" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div class="sm:col-span-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="sm:col-span-2 min-w-0">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Calle y número (ext. / int.) *</label>
-                <input type="text" id="ship-street" required placeholder="Ej. Av. Hidalgo #124, Int. B" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+                <input type="text" id="ship-street" required placeholder="Ej. Av. Hidalgo #124, Int. B" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Código Postal *</label>
-                <input type="text" id="ship-zip" maxlength="10" required placeholder="Ej. 92800" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm focus:outline-none focus:border-slate-900" />
+                <input type="text" id="ship-zip" maxlength="10" required placeholder="Ej. 92800" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm focus:outline-none focus:border-slate-900" />
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="min-w-0">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Colonia / Barrio *</label>
-                <input type="text" id="ship-colonia" required placeholder="Colonia o localidad" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+                <input type="text" id="ship-colonia" required placeholder="Colonia o localidad" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Ciudad / Municipio *</label>
-                <input type="text" id="ship-city" required placeholder="Ciudad o municipio" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+                <input type="text" id="ship-city" required placeholder="Ciudad o municipio" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Estado *</label>
-                <input type="text" id="ship-state" required placeholder="Ej. Veracruz" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+                <input type="text" id="ship-state" required placeholder="Ej. Veracruz" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
               </div>
             </div>
 
-            <div>
+            <div class="min-w-0">
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Referencias o entre calles (opcional)</label>
-              <input type="text" id="ship-refs" placeholder="Color de fachada, portón, entre qué calles..." class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+              <input type="text" id="ship-refs" placeholder="Color de fachada, portón, entre qué calles..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
             </div>
 
             <div class="flex items-center justify-end pt-1">
-              <button type="button" onclick="saveShippingAddress()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+              <button type="button" onclick="saveShippingAddress()" class="w-full sm:w-auto justify-center bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
                 <i data-lucide="check-circle-2" class="w-4 h-4"></i> Guardar Dirección de Envío
               </button>
             </div>
@@ -219,23 +225,23 @@
         </div>
 
         <!-- BLOQUE DE MÉTODO DE PAGO -->
-        <div>
+        <div class="min-w-0">
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Paso 2 • Pago Seguro</span>
-          <h2 class="text-lg font-extrabold text-slate-900 mb-3">Método de Pago</h2>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">Método de Pago</h2>
 
           <!-- Pestañas de Métodos de Pago -->
           <div class="mb-6">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <button type="button" onclick="selectPaymentMethod('card')" id="tab-card" class="p-3 rounded-xl border-2 border-slate-900 bg-slate-50 font-bold text-xs flex flex-col items-center gap-2 text-slate-900 transition">
+              <button type="button" onclick="selectPaymentMethod('card')" id="tab-card" class="p-2.5 sm:p-3 rounded-xl border-2 border-slate-900 bg-slate-50 font-bold text-xs flex flex-col items-center gap-1.5 text-slate-900 transition">
                 <i data-lucide="credit-card" class="w-5 h-5"></i> Tarjeta
               </button>
-              <button type="button" onclick="selectPaymentMethod('paypal')" id="tab-paypal" class="p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-2 text-slate-600 transition">
+              <button type="button" onclick="selectPaymentMethod('paypal')" id="tab-paypal" class="p-2.5 sm:p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-1.5 text-slate-600 transition">
                 <i data-lucide="wallet" class="w-5 h-5 text-blue-600"></i> PayPal
               </button>
-              <button type="button" onclick="selectPaymentMethod('spei')" id="tab-spei" class="p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-2 text-slate-600 transition">
+              <button type="button" onclick="selectPaymentMethod('spei')" id="tab-spei" class="p-2.5 sm:p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-1.5 text-slate-600 transition">
                 <i data-lucide="landmark" class="w-5 h-5 text-emerald-600"></i> SPEI
               </button>
-              <button type="button" onclick="selectPaymentMethod('oxxo')" id="tab-oxxo" class="p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-2 text-slate-600 transition">
+              <button type="button" onclick="selectPaymentMethod('oxxo')" id="tab-oxxo" class="p-2.5 sm:p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-1.5 text-slate-600 transition">
                 <i data-lucide="store" class="w-5 h-5 text-amber-600"></i> OXXO / Efectivo
               </button>
             </div>
@@ -245,31 +251,31 @@
           <form id="form-card" onsubmit="processOrder(event, 'Tarjeta')" class="space-y-4">
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre del Titular</label>
-              <input type="text" id="cardholder-name" required placeholder="Como aparece en la tarjeta" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold uppercase" />
+              <input type="text" id="cardholder-name" required placeholder="Como aparece en la tarjeta" class="w-full px-3.5 py-2.5 sm:py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold uppercase" />
             </div>
 
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Número de Tarjeta</label>
-              <input type="text" id="card-number" maxlength="19" required placeholder="4242 •••• •••• ••••" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm tracking-wider" />
+              <input type="text" id="card-number" maxlength="19" required placeholder="4242 •••• •••• ••••" class="w-full px-3.5 py-2.5 sm:py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm tracking-wider" />
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-2 gap-3.5">
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Vencimiento</label>
-                <input type="text" id="card-expiry" maxlength="5" required placeholder="MM/AA" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm" />
+                <input type="text" id="card-expiry" maxlength="5" required placeholder="MM/AA" class="w-full px-3.5 py-2.5 sm:py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">CVV / CVC</label>
-                <input type="password" id="card-cvc" maxlength="4" required placeholder="•••" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm" />
+                <input type="password" id="card-cvc" maxlength="4" required placeholder="•••" class="w-full px-3.5 py-2.5 sm:py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm" />
               </div>
             </div>
 
-            <div class="flex items-center gap-2 pt-2">
-              <input type="checkbox" id="save-card-check" checked class="w-4 h-4 text-red-500 rounded border-slate-300" />
+            <div class="flex items-start gap-2 pt-1">
+              <input type="checkbox" id="save-card-check" checked class="w-4 h-4 mt-0.5 text-red-500 rounded border-slate-300 shrink-0" />
               <label for="save-card-check" class="text-xs text-slate-600 font-medium cursor-pointer">Establecer como tarjeta principal en mi cuenta</label>
             </div>
 
-            <button type="submit" id="btn-pay-card" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-xl text-sm shadow-lg transition mt-4">
+            <button type="submit" id="btn-pay-card" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 sm:py-4 rounded-xl text-sm shadow-lg transition mt-2">
               Confirmar y Pagar Pedido
             </button>
           </form>
@@ -281,16 +287,16 @@
             </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Correo Electrónico de PayPal</label>
-              <input type="email" id="paypal-email" required placeholder="ejemplo@correo.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+              <input type="email" id="paypal-email" required placeholder="ejemplo@correo.com" class="w-full px-3.5 py-2.5 sm:py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
             </div>
-            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl text-sm shadow-lg transition">
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 sm:py-4 rounded-xl text-sm shadow-lg transition">
               Continuar con PayPal
             </button>
           </form>
 
           <!-- 3. FORMULARIO SPEI -->
           <form id="form-spei" onsubmit="processOrder(event, 'SPEI')" class="space-y-4 hidden">
-            <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl text-xs text-emerald-900 space-y-2">
+            <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl text-xs text-emerald-900 space-y-1.5 break-words">
               <p class="font-bold">Datos para Transferencia Interbancaria (SPEI):</p>
               <p>Banco: <strong>STP / AURORA Pay</strong></p>
               <p>CLABE: <strong>6461 8011 2400 9821 54</strong></p>
@@ -298,9 +304,9 @@
             </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre del Titular que Transfiere</label>
-              <input type="text" id="spei-name" required placeholder="Nombre completo" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+              <input type="text" id="spei-name" required placeholder="Nombre completo" class="w-full px-3.5 py-2.5 sm:py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
             </div>
-            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl text-sm shadow-lg transition">
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 sm:py-4 rounded-xl text-sm shadow-lg transition">
               Generar Orden de Transferencia
             </button>
           </form>
@@ -312,9 +318,9 @@
             </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre de quien realiza el pago</label>
-              <input type="text" id="oxxo-name" required placeholder="Nombre y Apellido" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+              <input type="text" id="oxxo-name" required placeholder="Nombre y Apellido" class="w-full px-3.5 py-2.5 sm:py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
             </div>
-            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-4 rounded-xl text-sm shadow-lg transition">
+            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 sm:py-4 rounded-xl text-sm shadow-lg transition">
               Generar Ficha de Pago OXXO
             </button>
           </form>
@@ -325,59 +331,61 @@
     </div>
 
     <!-- PANTALLA DE ÉXITO & COMPROBANTE -->
-    <div id="success-view" class="hidden max-w-xl mx-auto bg-white rounded-3xl p-8 border border-slate-200 shadow-xl text-center space-y-6">
-      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl">
-        <i data-lucide="check" class="w-8 h-8 stroke-[3]"></i>
+    <div id="success-view" class="hidden max-w-xl mx-auto bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-xl text-center space-y-5 min-w-0">
+      <div class="w-14 h-14 sm:w-16 sm:h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl">
+        <i data-lucide="check" class="w-7 h-7 sm:w-8 sm:h-8 stroke-[3]"></i>
       </div>
       <div>
-        <h3 class="text-2xl font-black text-slate-900 font-['Syne']">¡ORDEN CONFIRMADA!</h3>
-        <p class="text-slate-500 text-sm mt-1">Número de Guía: <strong id="success-tracking" class="text-slate-900 font-mono">AUR-982410-MX</strong></p>
+        <h3 class="text-xl sm:text-2xl font-black text-slate-900 font-['Syne']">¡ORDEN CONFIRMADA!</h3>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Número de Guía: <strong id="success-tracking" class="text-slate-900 font-mono">AUR-982410-MX</strong></p>
       </div>
 
       <!-- Resumen en tarjeta -->
-      <div class="bg-slate-50 rounded-2xl p-5 border border-slate-100 text-left text-xs space-y-2 text-slate-700">
-        <div class="flex justify-between">
-          <span>Cliente:</span>
-          <strong id="pdf-client-name" class="text-slate-900">-</strong>
+      <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-100 text-left text-xs space-y-2.5 text-slate-700 break-words">
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
+          <span class="text-slate-500">Cliente:</span>
+          <strong id="pdf-client-name" class="text-slate-900 sm:text-right">-</strong>
         </div>
-        <div class="flex justify-between gap-4">
-          <span class="shrink-0">Dirección de Envío:</span>
-          <strong id="pdf-shipping-address" class="text-slate-900 text-right">-</strong>
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
+          <span class="text-slate-500 shrink-0">Dirección de Envío:</span>
+          <strong id="pdf-shipping-address" class="text-slate-900 sm:text-right">-</strong>
         </div>
-        <div class="flex justify-between">
-          <span>Método Utilizado:</span>
-          <strong id="pdf-method-name" class="text-slate-900">-</strong>
+        <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
+          <span class="text-slate-500">Método Utilizado:</span>
+          <strong id="pdf-method-name" class="text-slate-900 sm:text-right">-</strong>
         </div>
-        <div class="flex justify-between border-t border-slate-200 pt-2 font-bold text-sm text-slate-900">
+        <div class="flex justify-between gap-2 border-t border-slate-200 pt-2.5 font-bold text-sm text-slate-900">
           <span>Total Liquidado:</span>
           <span id="pdf-total-amount">$0.00 MXN</span>
         </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row gap-3 pt-2">
-        <button type="button" onclick="downloadPDFReceipt()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-3.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+      <div class="flex flex-col gap-2.5 pt-1">
+        <button type="button" onclick="downloadPDFReceipt()" class="w-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-3.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
           <i data-lucide="download" class="w-4 h-4"></i> Descargar Comprobante PDF
         </button>
-        <button type="button" onclick="modifyShippingFromSuccess()" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-sm font-bold py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2">
-          <i data-lucide="map-pin" class="w-4 h-4"></i> Modificar Envío
-        </button>
-        <a href="index.html" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold py-3.5 px-4 rounded-xl transition flex items-center justify-center">
-          Volver a la Tienda
-        </a>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="modifyShippingFromSuccess()" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs sm:text-sm font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4"></i> Modificar Envío
+          </button>
+          <a href="index.html" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold py-3 px-4 rounded-xl transition flex items-center justify-center">
+            Volver a la Tienda
+          </a>
+        </div>
       </div>
     </div>
 
   </main>
 
   <!-- MODAL DE INICIO DE SESIÓN / REGISTRO -->
-  <div id="auth-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
-      <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+  <div id="auth-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-8 relative shadow-2xl my-auto">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
       
       <!-- Pestañas Modal -->
-      <div class="flex border-b border-slate-200 mb-6">
-        <button onclick="switchAuthTab('login')" id="btn-tab-login" class="flex-1 pb-3 text-sm font-bold border-b-2 border-slate-900 text-slate-900">Iniciar Sesión</button>
-        <button onclick="switchAuthTab('register')" id="btn-tab-register" class="flex-1 pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400">Crear Cuenta</button>
+      <div class="flex border-b border-slate-200 mb-6 pr-6">
+        <button onclick="switchAuthTab('login')" id="btn-tab-login" class="flex-1 pb-3 text-xs sm:text-sm font-bold border-b-2 border-slate-900 text-slate-900">Iniciar Sesión</button>
+        <button onclick="switchAuthTab('register')" id="btn-tab-register" class="flex-1 pb-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400">Crear Cuenta</button>
       </div>
 
       <!-- Form Login -->
@@ -389,7 +397,7 @@
         <div>
           <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Contraseña</label>
           <div class="relative">
-            <input type="password" id="login-pass" required class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm" placeholder="••••••••" />
+            <input type="password" id="login-pass" required class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm pr-10" placeholder="••••••••" />
             <button type="button" onclick="togglePassVisibility('login-pass', this)" class="absolute right-3 top-2.5 text-slate-400"><i data-lucide="eye" class="w-4 h-4"></i></button>
           </div>
         </div>
@@ -413,12 +421,12 @@
         <div>
           <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Contraseña</label>
           <div class="relative">
-            <input type="password" id="reg-pass" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" placeholder="••••••••" />
-            <button type="button" onclick="togglePassVisibility('reg-pass', this)" class="absolute right-3 top-2.5 text-slate-400"><i data-lucide="eye" class="w-4 h-4"></i></button>
+            <input type="password" id="reg-pass" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm pr-10" placeholder="••••••••" />
+            <button type="button" onclick="togglePassVisibility('reg-pass', this)" class="absolute right-3 top-2 text-slate-400"><i data-lucide="eye" class="w-4 h-4"></i></button>
           </div>
         </div>
-        <div class="flex items-center gap-2 pt-1">
-          <input type="checkbox" id="reg-terms" required class="w-4 h-4 text-red-500 rounded border-slate-300" />
+        <div class="flex items-start gap-2 pt-1">
+          <input type="checkbox" id="reg-terms" required class="w-4 h-4 mt-0.5 text-red-500 rounded border-slate-300 shrink-0" />
           <label for="reg-terms" class="text-xs text-slate-500">Acepto los términos y condiciones de compra</label>
         </div>
         <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl text-sm transition mt-2">Crear mi Cuenta</button>
@@ -428,7 +436,6 @@
   </div>
 
   <script>
-    // Variables de estado
     let currentOrderData = {
       items: [],
       subtotal: 0,
@@ -452,7 +459,6 @@
       attachCardListeners();
     });
 
-    // 1. Cargar el carrito real guardado desde index.html
     function loadOrderFromStorage() {
       const storedCart = JSON.parse(localStorage.getItem('aurora_cart')) || [];
       const storedCoupon = localStorage.getItem('aurora_coupon');
@@ -473,16 +479,16 @@
         subtotal += itemTotal;
 
         const row = document.createElement('div');
-        row.className = 'flex justify-between items-center py-2 text-xs';
+        row.className = 'flex justify-between items-center gap-2 py-2 text-xs';
         row.innerHTML = `
-          <div class="flex items-center gap-3">
-            <img src="${item.img}" class="w-10 h-10 object-cover rounded-lg border border-slate-200">
-            <div>
-              <p class="font-bold text-slate-800">${item.name}</p>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${item.img}" class="w-10 h-10 object-cover rounded-lg border border-slate-200 shrink-0">
+            <div class="min-w-0">
+              <p class="font-bold text-slate-800 truncate">${item.name}</p>
               <span class="text-slate-400">Talla: ${item.selectedSize} × ${item.qty}</span>
             </div>
           </div>
-          <span class="font-bold text-slate-800">$${itemTotal.toLocaleString('es-MX')}</span>
+          <span class="font-bold text-slate-800 shrink-0">$${itemTotal.toLocaleString('es-MX')}</span>
         `;
         container.appendChild(row);
       });
@@ -505,7 +511,6 @@
       document.getElementById('summary-total').textContent = `$${total.toLocaleString('es-MX', {minimumFractionDigits:2})} MXN`;
     }
 
-    // 1b. Gestión de dirección de envío a domicilio
     function loadShippingFromStorage() {
       if (!savedShipping) return;
       fillShippingInputs(savedShipping);
@@ -603,7 +608,6 @@
       document.getElementById('shipping-section').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // 2. Control de Tarjeta 3D
     const creditCard = document.getElementById('creditCard');
     function toggleCardFlip() { creditCard.classList.toggle('is-flipped'); }
 
@@ -637,21 +641,19 @@
       });
     }
 
-    // 3. Cambio de métodos de pago
     function selectPaymentMethod(method) {
       ['card', 'paypal', 'spei', 'oxxo'].forEach(m => {
         document.getElementById(`form-${m}`).classList.add('hidden');
-        document.getElementById(`tab-${m}`).className = 'p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-2 text-slate-600 transition';
+        document.getElementById(`tab-${m}`).className = 'p-2.5 sm:p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-1.5 text-slate-600 transition';
       });
 
       document.getElementById(`form-${method}`).classList.remove('hidden');
-      document.getElementById(`tab-${method}`).className = 'p-3 rounded-xl border-2 border-slate-900 bg-slate-50 font-bold text-xs flex flex-col items-center gap-2 text-slate-900 transition';
+      document.getElementById(`tab-${method}`).className = 'p-2.5 sm:p-3 rounded-xl border-2 border-slate-900 bg-slate-50 font-bold text-xs flex flex-col items-center gap-1.5 text-slate-900 transition';
       
       const cardWrap = document.getElementById('card-preview-wrapper');
       cardWrap.style.display = (method === 'card') ? 'block' : 'none';
     }
 
-    // 4. Proceso de Pedido y Despliegue de Comprobante
     function processOrder(e, method) {
       e.preventDefault();
 
@@ -675,7 +677,6 @@
 
       currentOrderData.paymentMethod = method;
 
-      // Ocultar formulario y mostrar pantalla de éxito
       document.getElementById('checkout-view').classList.add('hidden');
       document.getElementById('success-view').classList.remove('hidden');
 
@@ -685,17 +686,14 @@
       document.getElementById('pdf-method-name').textContent = currentOrderData.paymentMethod;
       document.getElementById('pdf-total-amount').textContent = `$${currentOrderData.total.toLocaleString('es-MX', {minimumFractionDigits:2})} MXN`;
 
-      // Vaciar carrito
       localStorage.removeItem('aurora_cart');
     }
 
-    // 5. Descarga de Comprobante Oficial PDF
     function downloadPDFReceipt() {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF();
       const addr = currentOrderData.shippingAddress || savedShipping;
 
-      // Encabezado
       doc.setFont("helvetica", "bold");
       doc.setFontSize(22);
       doc.text("AURORA CLOTHING STORE", 20, 25);
@@ -708,7 +706,6 @@
       doc.setDrawColor(200, 200, 200);
       doc.line(20, 44, 190, 44);
 
-      // Datos del Comprador y Envío
       doc.setFont("helvetica", "bold");
       doc.text("DATOS DE FACTURACIÓN Y ENVÍO:", 20, 52);
       doc.setFont("helvetica", "normal");
@@ -726,7 +723,6 @@
       doc.text(`Estado del Pago: Aprobado / Liquidado`, 20, currentY);
       currentY += 6;
 
-      // Tabla de Prendas
       doc.line(20, currentY, 190, currentY);
       currentY += 6;
       doc.setFont("helvetica", "bold");
@@ -748,7 +744,6 @@
         y += 8;
       });
 
-      // Totales
       doc.line(20, y + 4, 190, y + 4);
       y += 12;
       doc.text(`Subtotal:`, 130, y);
@@ -768,7 +763,6 @@
       doc.text(`TOTAL PAGADO:`, 130, y);
       doc.text(`$${currentOrderData.total.toLocaleString('es-MX', {minimumFractionDigits:2})} MXN`, 165, y);
 
-      // Pie de comprobante
       doc.setFontSize(8);
       doc.setFont("helvetica", "italic");
       doc.text("Gracias por tu compra en AURORA. Conserva este comprobante para cualquier cambio o aclaración.", 20, 270);
@@ -776,7 +770,6 @@
       doc.save(`Comprobante_AURORA_${currentOrderData.tracking}.pdf`);
     }
 
-    // 6. Manejo de Inicio de Sesión y Registro
     function openAuthModal() { document.getElementById('auth-modal').classList.remove('hidden'); }
     function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
 
@@ -784,13 +777,13 @@
       if (tab === 'login') {
         document.getElementById('form-login').classList.remove('hidden');
         document.getElementById('form-register').classList.add('hidden');
-        document.getElementById('btn-tab-login').className = 'flex-1 pb-3 text-sm font-bold border-b-2 border-slate-900 text-slate-900';
-        document.getElementById('btn-tab-register').className = 'flex-1 pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400';
+        document.getElementById('btn-tab-login').className = 'flex-1 pb-3 text-xs sm:text-sm font-bold border-b-2 border-slate-900 text-slate-900';
+        document.getElementById('btn-tab-register').className = 'flex-1 pb-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400';
       } else {
         document.getElementById('form-login').classList.add('hidden');
         document.getElementById('form-register').classList.remove('hidden');
-        document.getElementById('btn-tab-register').className = 'flex-1 pb-3 text-sm font-bold border-b-2 border-slate-900 text-slate-900';
-        document.getElementById('btn-tab-login').className = 'flex-1 pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400';
+        document.getElementById('btn-tab-register').className = 'flex-1 pb-3 text-xs sm:text-sm font-bold border-b-2 border-slate-900 text-slate-900';
+        document.getElementById('btn-tab-login').className = 'flex-1 pb-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400';
       }
     }
 
@@ -832,7 +825,6 @@
           currentUser = null;
           location.reload();
         };
-        // Autollenar titular de tarjeta y nombre de receptor si está disponible
         document.getElementById('cardholder-name').value = currentUser.name;
         document.getElementById('card-display-name').textContent = currentUser.name;
         const shipNameInput = document.getElementById('ship-fullname');
