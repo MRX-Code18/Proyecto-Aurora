@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURORA · Registro y Precios (Proveedores y Admin)</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#14171f;--mu:#6b7280;--bd:#e3e6ec;--pr:#4f46e5;--ok:#10b981;--er:#ef4444;--wa:#f59e0b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#181b24;--tx:#e8eaf0;--mu:#9aa1b2;--bd:#2a2f3d}}
+*{box-sizing:border-box}
+body{margin:0;font:15px system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10}
+h1{font-size:1.1rem;margin:0}
+main{padding:20px;max-width:1200px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+input,select,button{font:inherit;padding:8px 11px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+button{cursor:pointer;background:var(--pr);color:#fff;border:0;font-weight:600}
+button:hover{opacity:.92}
+button.ok{background:var(--ok)}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+a.nav-link{color:var(--pr);text-decoration:none;font-weight:600;font-size:.9rem;padding:7px 11px;border:1px solid var(--bd);border-radius:8px}
+#login{max-width:350px;margin:11vh auto}
+#login input{width:100%;margin-bottom:10px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{color:var(--mu);font-size:.78rem;font-weight:700;text-transform:uppercase}
+td input{width:88px}
+td input.p{width:68px}
+.tag{background:var(--ok);color:#fff;border-radius:6px;padding:2px 7px;font-size:.74rem;font-weight:700}
+.old{color:var(--mu);text-decoration:line-through;margin-right:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:10px;color:#fff;font-weight:600;display:none;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.hide{display:none}
+</style>
+</head>
+<body>
+
+<div id="login" class="card">
+  <h1>AURORA · Proveedores y Admin</h1>
+  <p style="color:var(--mu);font-size:.85rem;margin:6px 0 14px">Inicia sesión con tu clave de acceso para registrar y editar precios.</p>
+  <input id="u" placeholder="Usuario (ej. Joca, diego, brandon)" autocomplete="username">
+  <input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password">
+  <button style="width:100%" onclick="login()">Entrar</button>
+</div>
+
+<div id="app" class="hide">
+  <header>
+    <div class="row">
+      <h1 id="who"></h1>
+      <a class="nav-link" href="admin.html">Panel Admin</a>
+      <a class="nav-link" href="tienda.html" target="_blank">Ver Tienda</a>
+    </div>
+    <div class="row">
+      <span id="sync" style="color:var(--mu);font-size:.8rem"></span>
+      <button class="g" onclick="cargar()">Actualizar</button>
+      <button class="g" onclick="logout()">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- REGISTRO RÁPIDO DE PRODUCTOS SIN RECARGAR -->
+    <div class="card">
+      <b>Registrar nuevo producto</b>
+      <div class="grid-form">
+        <input id="p_nombre" placeholder="Nombre del producto *">
+        <select id="p_genero">
+          <option value="hombre">Hombre</option>
+          <option value="mujer">Mujer</option>
+        </select>
+        <select id="p_cat">
+          <option value="camisas">Camisas / Blusas</option>
+          <option value="pantalones">Pantalones</option>
+          <option value="sudaderas">Sudaderas</option>
+          <option value="chamarras">Chamarras</option>
+          <option value="zapatos">Calzado</option>
+          <option value="relojes">Relojes</option>
+          <option value="gorros">Gorros</option>
+        </select>
+        <input id="p_precio" type="number" min="1" step="0.01" placeholder="Precio MXN *">
+        <input id="p_desc" type="number" min="0" max="89" placeholder="Descuento % (opcional)">
+        <input id="p_tallas" placeholder="Tallas (ej. S,M,L,XL)">
+        <input id="p_img" placeholder="URL de imagen (opcional)">
+        <select id="p_prov" class="hide"></select>
+        <button class="ok" id="btnCrearProd" onclick="crearProducto()">+ Agregar al instante</button>
+      </div>
+    </div>
+
+    <!-- LISTADO Y EDICIÓN DE PRECIOS EN TIEMPO REAL -->
+    <div class="card">
+      <div class="row" style="margin-bottom:12px">
+        <input id="q" placeholder="Buscar producto por nombre o ID…" oninput="pintar()" style="flex:1">
+        <span id="cnt" style="color:var(--mu);font-weight:600"></span>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Depto / Cat</th>
+              <th>Precio actual (MXN)</th>
+              <th>Oferta / Estado</th>
+              <th>Descuento %</th>
+              <th>Actualizado</th>
+            </tr>
+          </thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="msg"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const canal = new BroadcastChannel('aurora_sync');
+let items = [], provs = [], me = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+const fmtMoney = n => Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+async function api(action, data = {}) {
+  const r = await fetch('admin_api.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action, ...data })
+  });
+  return r.json();
+}
+
+function toast(t, ok = true) {
+  const m = $('msg');
+  m.textContent = t;
+  m.style.background = ok ? 'var(--ok)' : 'var(--er)';
+  m.style.display = 'block';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { m.style.display = 'none'; }, 2400);
+}
+
+async function login() {
+  const r = await api('login', { usuario: $('u').value, password: $('pw').value });
+  if (r.status !== 'success') return toast(r.message, false);
+  entrar(r.user);
+}
+
+async function logout() {
+  await api('logout');
+  location.reload();
+}
+
+async function entrar(u) {
+  me = u;
+  $('login').classList.add('hide');
+  $('app').classList.remove('hide');
+  $('who').textContent = `AURORA · ${u.nombre} (${u.rol === 'admin' ? 'Administrador' : 'Proveedor'})`;
+
+  if (u.rol === 'admin') {
+    const pr = await api('proveedores');
+    provs = pr.items || [];
+    const sel = $('p_prov');
+    sel.classList.remove('hide');
+    sel.innerHTML = `<option value="">Asignar a mí (${esc(u.nombre)})</option>` +
+      provs.map(v => `<option value="${v.id_proveedor}">${esc(v.nombre)} (${v.rol})</option>`).join('');
+  }
+
+  await cargar();
+  setInterval(() => {
+    if (!document.activeElement || !['INPUT', 'SELECT'].includes(document.activeElement.tagName)) {
+      cargar(true);
+    }
+  }, 8000);
+}
+
+async function cargar(silencioso = false) {
+  const r = await api('productos');
+  if (r.status !== 'success') return;
+  items = r.items || [];
+  $('sync').textContent = 'Sincronizado ' + new Date().toLocaleTimeString();
+  if (!silencioso || $('tb').innerHTML === '') pintar();
+}
+
+function filaHtml(p) {
+  const of = Number(p.en_oferta) === 1 && p.precio_anterior !== null;
+  return `<tr data-id="${p.id}">
+    <td>#${p.id}</td>
+    <td><strong>${esc(p.nombre)}</strong>${p.proveedor ? `<br><small style="color:var(--mu)">${esc(p.proveedor)}</small>` : ''}</td>
+    <td>${esc(p.genero || '')} · ${esc(p.categoria || '')}</td>
+    <td>
+      <input id="pr${p.id}" type="number" min="0.01" step="0.01" value="${Number(p.precio)}">
+      <button onclick="guardar(${p.id}, 'precio')">Guardar</button>
+    </td>
+    <td id="of${p.id}">
+      ${of
+        ? `<span class="tag">EN OFERTA</span> <span class="old">$${fmtMoney(p.precio_anterior)}</span> <button class="g" onclick="guardar(${p.id}, 'quitar')">Quitar</button>`
+        : '<span style="color:var(--mu)">Precio normal</span>'}
+    </td>
+    <td>
+      <input class="p" id="ds${p.id}" type="number" min="1" max="89" placeholder="%">
+      <button onclick="guardar(${p.id}, 'descuento')">Aplicar</button>
+    </td>
+    <td id="act${p.id}" style="color:var(--mu);font-size:.8rem">${esc(p.actualizado || 'Ahora mismo')}</td>
+  </tr>`;
+}
+
+function pintar() {
+  const q = ($('q').value || '').toLowerCase().trim();
+  const list = items.filter(p =>
+    String(p.id).includes(q) ||
+    String(p.nombre || '').toLowerCase().includes(q) ||
+    String(p.categoria || '').toLowerCase().includes(q)
+  );
+  $('cnt').textContent = `${list.length} producto(s)`;
+  $('tb').innerHTML = list.slice(0, 300).map(filaHtml).join('');
+}
+
+async function crearProducto() {
+  const btn = $('btnCrearProd');
+  btn.disabled = true;
+  const r = await api('crear_producto', {
+    nombre: $('p_nombre').value,
+    genero: $('p_genero').value,
+    categoria: $('p_cat').value,
+    precio: $('p_precio').value,
+    porcentaje: $('p_desc').value,
+    tallas: $('p_tallas').value,
+    imagen: $('p_img').value,
+    id_proveedor: me?.rol === 'admin' ? $('p_prov').value : ''
+  });
+  btn.disabled = false;
+
+  if (r.status !== 'success') return toast(r.message, false);
+
+  // Aparece al instante sin recargar la página
+  items.unshift(r.item);
+  pintar();
+  ['p_nombre', 'p_precio', 'p_desc', 'p_tallas', 'p_img'].forEach(id => { $(id).value = ''; });
+  $('sync').textContent = 'Actualizado al instante ' + new Date().toLocaleTimeString();
+  canal.postMessage({ type: 'producto_creado', item: r.item });
+  toast(`"${r.item.nombre}" agregado al instante ($${fmtMoney(r.item.precio)} MXN)`);
+}
+
+async function guardar(id, modo) {
+  const body = { id, modo };
+  if (modo === 'precio') body.precio = $('pr' + id).value;
+  if (modo === 'descuento') body.porcentaje = $('ds' + id).value;
+
+  const r = await api('guardar', body);
+  if (r.status !== 'success') return toast(r.message, false);
+
+  const act = r.item;
+  const idx = items.findIndex(x => Number(x.id) === Number(id));
+  if (idx !== -1) items[idx] = act;
+
+  // Actualiza los valores reales en la fila sin recargar
+  const inpPrecio = $('pr' + id);
+  const inpDesc = $('ds' + id);
+  if (inpPrecio) inpPrecio.value = Number(act.precio);
+  if (inpDesc) inpDesc.value = '';
+
+  const ofCell = $('of' + id);
+  if (ofCell) {
+    const of = Number(act.en_oferta) === 1 && act.precio_anterior !== null;
+    ofCell.innerHTML = of
+      ? `<span class="tag">EN OFERTA</span> <span class="old">$${fmtMoney(act.precio_anterior)}</span> <button class="g" onclick="guardar(${act.id}, 'quitar')">Quitar</button>`
+      : '<span style="color:var(--mu)">Precio normal</span>';
+  }
+  const actCell = $('act' + id);
+  if (actCell && act.actualizado) actCell.textContent = act.actualizado;
+
+  $('sync').textContent = 'Guardado ' + new Date().toLocaleTimeString();
+  canal.postMessage({ type: 'precio_actualizado', item: act });
+  toast(`Precio real actualizado: $${fmtMoney(act.precio)} MXN`);
+}
+
+canal.onmessage = ev => {
+  if (!ev.data) return;
+  if (ev.data.type === 'producto_creado' && ev.data.item) {
+    if (!items.some(x => Number(x.id) === Number(ev.data.item.id))) {
+      items.unshift(ev.data.item);
+      pintar();
+    }
+  } else if (ev.data.type === 'precio_actualizado' && ev.data.item) {
+    const idx = items.findIndex(x => Number(x.id) === Number(ev.data.item.id));
+    if (idx !== -1) {
+      items[idx] = ev.data.item;
+      pintar();
+    }
+  }
+};
+
+api('me').then(r => { if (r.status === 'success') entrar(r.user); });
+</script>
+</body>
+</html>

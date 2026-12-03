@@ -138,105 +138,187 @@
 
       </section>
 
-      <!-- COLUMNA DERECHA: SELECCIÓN DE MÉTODO DE PAGO Y GESTIÓN -->
-      <section class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 border border-slate-200 shadow-sm">
-        
-        <!-- Pestañas de Métodos de Pago -->
-        <div class="mb-6">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Selecciona tu método de pago</label>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button onclick="selectPaymentMethod('card')" id="tab-card" class="p-3 rounded-xl border-2 border-slate-900 bg-slate-50 font-bold text-xs flex flex-col items-center gap-2 text-slate-900 transition">
-              <i data-lucide="credit-card" class="w-5 h-5"></i> Tarjeta
+      <!-- COLUMNA DERECHA: DIRECCIÓN DE ENVÍO + MÉTODO DE PAGO -->
+      <section class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 border border-slate-200 shadow-sm space-y-8">
+
+        <!-- BLOQUE DE DIRECCIÓN DE ENVÍO A DOMICILIO -->
+        <div id="shipping-section" class="border-b border-slate-200 pb-7">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-red-500 block">Paso 1 • Entrega a Domicilio</span>
+              <h2 class="text-lg font-extrabold text-slate-900">Dirección de Envío</h2>
+            </div>
+            <button type="button" id="btn-toggle-shipping" onclick="toggleShippingEdit()" class="hidden text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Modificar dirección
             </button>
-            <button onclick="selectPaymentMethod('paypal')" id="tab-paypal" class="p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-2 text-slate-600 transition">
-              <i data-lucide="wallet" class="w-5 h-5 text-blue-600"></i> PayPal
-            </button>
-            <button onclick="selectPaymentMethod('spei')" id="tab-spei" class="p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-2 text-slate-600 transition">
-              <i data-lucide="landmark" class="w-5 h-5 text-emerald-600"></i> SPEI
-            </button>
-            <button onclick="selectPaymentMethod('oxxo')" id="tab-oxxo" class="p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-2 text-slate-600 transition">
-              <i data-lucide="store" class="w-5 h-5 text-amber-600"></i> OXXO / Efectivo
-            </button>
+          </div>
+
+          <!-- Resumen de Dirección Guardada (cuando está confirmada) -->
+          <div id="shipping-summary-box" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-700 space-y-1.5">
+            <div class="flex justify-between items-start gap-2">
+              <p class="font-bold text-slate-900 text-sm" id="ship-sum-recipient">-</p>
+              <span class="bg-emerald-100 text-emerald-700 font-bold px-2 py-0.5 rounded-full text-[10px]">Lista para envío</span>
+            </div>
+            <p id="ship-sum-phone" class="text-slate-500"></p>
+            <p id="ship-sum-street" class="font-medium text-slate-800"></p>
+            <p id="ship-sum-colonia" class="text-slate-600"></p>
+            <p id="ship-sum-location" class="text-slate-600"></p>
+            <p id="ship-sum-refs" class="text-slate-500 italic"></p>
+          </div>
+
+          <!-- Formulario de Dirección de Envío -->
+          <div id="shipping-form-box" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre de quien recibe *</label>
+                <input type="text" id="ship-fullname" required placeholder="Nombre y apellidos" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Teléfono de contacto *</label>
+                <input type="tel" id="ship-phone" required placeholder="Ej. 833 123 4567" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Calle y número (ext. / int.) *</label>
+                <input type="text" id="ship-street" required placeholder="Ej. Av. Hidalgo #124, Int. B" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Código Postal *</label>
+                <input type="text" id="ship-zip" maxlength="10" required placeholder="Ej. 92800" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm focus:outline-none focus:border-slate-900" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Colonia / Barrio *</label>
+                <input type="text" id="ship-colonia" required placeholder="Colonia o localidad" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Ciudad / Municipio *</label>
+                <input type="text" id="ship-city" required placeholder="Ciudad o municipio" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Estado *</label>
+                <input type="text" id="ship-state" required placeholder="Ej. Veracruz" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Referencias o entre calles (opcional)</label>
+              <input type="text" id="ship-refs" placeholder="Color de fachada, portón, entre qué calles..." class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-slate-900" />
+            </div>
+
+            <div class="flex items-center justify-end pt-1">
+              <button type="button" onclick="saveShippingAddress()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i> Guardar Dirección de Envío
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- 1. FORMULARIO TARJETA -->
-        <form id="form-card" onsubmit="processOrder(event, 'Tarjeta')" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre del Titular</label>
-            <input type="text" id="cardholder-name" required placeholder="Como aparece en la tarjeta" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold uppercase" />
+        <!-- BLOQUE DE MÉTODO DE PAGO -->
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Paso 2 • Pago Seguro</span>
+          <h2 class="text-lg font-extrabold text-slate-900 mb-3">Método de Pago</h2>
+
+          <!-- Pestañas de Métodos de Pago -->
+          <div class="mb-6">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button type="button" onclick="selectPaymentMethod('card')" id="tab-card" class="p-3 rounded-xl border-2 border-slate-900 bg-slate-50 font-bold text-xs flex flex-col items-center gap-2 text-slate-900 transition">
+                <i data-lucide="credit-card" class="w-5 h-5"></i> Tarjeta
+              </button>
+              <button type="button" onclick="selectPaymentMethod('paypal')" id="tab-paypal" class="p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-2 text-slate-600 transition">
+                <i data-lucide="wallet" class="w-5 h-5 text-blue-600"></i> PayPal
+              </button>
+              <button type="button" onclick="selectPaymentMethod('spei')" id="tab-spei" class="p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-2 text-slate-600 transition">
+                <i data-lucide="landmark" class="w-5 h-5 text-emerald-600"></i> SPEI
+              </button>
+              <button type="button" onclick="selectPaymentMethod('oxxo')" id="tab-oxxo" class="p-3 rounded-xl border-2 border-slate-200 hover:border-slate-400 font-bold text-xs flex flex-col items-center gap-2 text-slate-600 transition">
+                <i data-lucide="store" class="w-5 h-5 text-amber-600"></i> OXXO / Efectivo
+              </button>
+            </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Número de Tarjeta</label>
-            <input type="text" id="card-number" maxlength="19" required placeholder="4242 •••• •••• ••••" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm tracking-wider" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-4">
+          <!-- 1. FORMULARIO TARJETA -->
+          <form id="form-card" onsubmit="processOrder(event, 'Tarjeta')" class="space-y-4">
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Vencimiento</label>
-              <input type="text" id="card-expiry" maxlength="5" required placeholder="MM/AA" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm" />
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre del Titular</label>
+              <input type="text" id="cardholder-name" required placeholder="Como aparece en la tarjeta" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold uppercase" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Número de Tarjeta</label>
+              <input type="text" id="card-number" maxlength="19" required placeholder="4242 •••• •••• ••••" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm tracking-wider" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Vencimiento</label>
+                <input type="text" id="card-expiry" maxlength="5" required placeholder="MM/AA" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">CVV / CVC</label>
+                <input type="password" id="card-cvc" maxlength="4" required placeholder="•••" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-2">
+              <input type="checkbox" id="save-card-check" checked class="w-4 h-4 text-red-500 rounded border-slate-300" />
+              <label for="save-card-check" class="text-xs text-slate-600 font-medium cursor-pointer">Establecer como tarjeta principal en mi cuenta</label>
+            </div>
+
+            <button type="submit" id="btn-pay-card" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-xl text-sm shadow-lg transition mt-4">
+              Confirmar y Pagar Pedido
+            </button>
+          </form>
+
+          <!-- 2. FORMULARIO PAYPAL -->
+          <form id="form-paypal" onsubmit="processOrder(event, 'PayPal')" class="space-y-4 hidden">
+            <div class="bg-blue-50 border border-blue-200 p-4 rounded-2xl text-xs text-blue-900 leading-relaxed">
+              Serás redirigido de forma simulada para autorizar el cargo directo a tu billetera de PayPal.
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">CVV / CVC</label>
-              <input type="password" id="card-cvc" maxlength="4" required placeholder="•••" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm" />
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Correo Electrónico de PayPal</label>
+              <input type="email" id="paypal-email" required placeholder="ejemplo@correo.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
             </div>
-          </div>
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl text-sm shadow-lg transition">
+              Continuar con PayPal
+            </button>
+          </form>
 
-          <div class="flex items-center gap-2 pt-2">
-            <input type="checkbox" id="save-card-check" checked class="w-4 h-4 text-red-500 rounded border-slate-300" />
-            <label for="save-card-check" class="text-xs text-slate-600 font-medium cursor-pointer">Establecer como tarjeta principal en mi cuenta</label>
-          </div>
+          <!-- 3. FORMULARIO SPEI -->
+          <form id="form-spei" onsubmit="processOrder(event, 'SPEI')" class="space-y-4 hidden">
+            <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl text-xs text-emerald-900 space-y-2">
+              <p class="font-bold">Datos para Transferencia Interbancaria (SPEI):</p>
+              <p>Banco: <strong>STP / AURORA Pay</strong></p>
+              <p>CLABE: <strong>6461 8011 2400 9821 54</strong></p>
+              <p>Concepto: <strong id="spei-concept">AUR-PEDIDO</strong></p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre del Titular que Transfiere</label>
+              <input type="text" id="spei-name" required placeholder="Nombre completo" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+            </div>
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl text-sm shadow-lg transition">
+              Generar Orden de Transferencia
+            </button>
+          </form>
 
-          <button type="submit" id="btn-pay-card" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-xl text-sm shadow-lg transition mt-4">
-            Confirmar y Pagar Pedido
-          </button>
-        </form>
-
-        <!-- 2. FORMULARIO PAYPAL -->
-        <form id="form-paypal" onsubmit="processOrder(event, 'PayPal')" class="space-y-4 hidden">
-          <div class="bg-blue-50 border border-blue-200 p-4 rounded-2xl text-xs text-blue-900 leading-relaxed">
-            Serás redirigido de forma simulada para autorizar el cargo directo a tu billetera de PayPal.
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Correo Electrónico de PayPal</label>
-            <input type="email" id="paypal-email" required placeholder="ejemplo@correo.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
-          </div>
-          <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl text-sm shadow-lg transition">
-            Continuar con PayPal
-          </button>
-        </form>
-
-        <!-- 3. FORMULARIO SPEI -->
-        <form id="form-spei" onsubmit="processOrder(event, 'SPEI')" class="space-y-4 hidden">
-          <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl text-xs text-emerald-900 space-y-2">
-            <p class="font-bold">Datos para Transferencia Interbancaria (SPEI):</p>
-            <p>Banco: <strong>STP / AURORA Pay</strong></p>
-            <p>CLABE: <strong>6461 8011 2400 9821 54</strong></p>
-            <p>Concepto: <strong id="spei-concept">AUR-PEDIDO</strong></p>
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre del Titular que Transfiere</label>
-            <input type="text" id="spei-name" required placeholder="Nombre completo" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
-          </div>
-          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl text-sm shadow-lg transition">
-            Generar Orden de Transferencia
-          </button>
-        </form>
-
-        <!-- 4. FORMULARIO OXXO -->
-        <form id="form-oxxo" onsubmit="processOrder(event, 'OXXO Efectivo')" class="space-y-4 hidden">
-          <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl text-xs text-amber-900 leading-relaxed">
-            Se generará una ficha con código de barras para pagar en cualquier tienda OXXO o tienda de conveniencia dentro de las próximas 48 horas.
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre de quien realiza el pago</label>
-            <input type="text" id="oxxo-name" required placeholder="Nombre y Apellido" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
-          </div>
-          <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-4 rounded-xl text-sm shadow-lg transition">
-            Generar Ficha de Pago OXXO
-          </button>
-        </form>
+          <!-- 4. FORMULARIO OXXO -->
+          <form id="form-oxxo" onsubmit="processOrder(event, 'OXXO Efectivo')" class="space-y-4 hidden">
+            <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl text-xs text-amber-900 leading-relaxed">
+              Se generará una ficha con código de barras para pagar en cualquier tienda OXXO o tienda de conveniencia dentro de las próximas 48 horas.
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nombre de quien realiza el pago</label>
+              <input type="text" id="oxxo-name" required placeholder="Nombre y Apellido" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold" />
+            </div>
+            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-4 rounded-xl text-sm shadow-lg transition">
+              Generar Ficha de Pago OXXO
+            </button>
+          </form>
+        </div>
 
       </section>
 
@@ -258,6 +340,10 @@
           <span>Cliente:</span>
           <strong id="pdf-client-name" class="text-slate-900">-</strong>
         </div>
+        <div class="flex justify-between gap-4">
+          <span class="shrink-0">Dirección de Envío:</span>
+          <strong id="pdf-shipping-address" class="text-slate-900 text-right">-</strong>
+        </div>
         <div class="flex justify-between">
           <span>Método Utilizado:</span>
           <strong id="pdf-method-name" class="text-slate-900">-</strong>
@@ -269,8 +355,11 @@
       </div>
 
       <div class="flex flex-col sm:flex-row gap-3 pt-2">
-        <button onclick="downloadPDFReceipt()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-3.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+        <button type="button" onclick="downloadPDFReceipt()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold py-3.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
           <i data-lucide="download" class="w-4 h-4"></i> Descargar Comprobante PDF
+        </button>
+        <button type="button" onclick="modifyShippingFromSuccess()" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-sm font-bold py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2">
+          <i data-lucide="map-pin" class="w-4 h-4"></i> Modificar Envío
         </button>
         <a href="index.html" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold py-3.5 px-4 rounded-xl transition flex items-center justify-center">
           Volver a la Tienda
@@ -347,16 +436,19 @@
       shipping: 0,
       total: 0,
       clientName: "Cliente Invitado",
+      shippingAddress: null,
       paymentMethod: "Tarjeta",
       tracking: "AUR-" + Math.floor(100000 + Math.random() * 900000)
     };
 
     let currentUser = JSON.parse(localStorage.getItem('aurora_user')) || null;
+    let savedShipping = JSON.parse(localStorage.getItem('aurora_shipping')) || null;
 
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       loadOrderFromStorage();
       checkUserSession();
+      loadShippingFromStorage();
       attachCardListeners();
     });
 
@@ -413,6 +505,104 @@
       document.getElementById('summary-total').textContent = `$${total.toLocaleString('es-MX', {minimumFractionDigits:2})} MXN`;
     }
 
+    // 1b. Gestión de dirección de envío a domicilio
+    function loadShippingFromStorage() {
+      if (!savedShipping) return;
+      fillShippingInputs(savedShipping);
+      renderShippingSummary(savedShipping);
+      setShippingFormVisible(false);
+    }
+
+    function fillShippingInputs(addr) {
+      document.getElementById('ship-fullname').value = addr.fullname || '';
+      document.getElementById('ship-phone').value = addr.phone || '';
+      document.getElementById('ship-street').value = addr.street || '';
+      document.getElementById('ship-zip').value = addr.zip || '';
+      document.getElementById('ship-colonia').value = addr.colonia || '';
+      document.getElementById('ship-city').value = addr.city || '';
+      document.getElementById('ship-state').value = addr.state || '';
+      document.getElementById('ship-refs').value = addr.refs || '';
+    }
+
+    function collectAndValidateShipping() {
+      const addr = {
+        fullname: document.getElementById('ship-fullname').value.trim(),
+        phone: document.getElementById('ship-phone').value.trim(),
+        street: document.getElementById('ship-street').value.trim(),
+        zip: document.getElementById('ship-zip').value.trim(),
+        colonia: document.getElementById('ship-colonia').value.trim(),
+        city: document.getElementById('ship-city').value.trim(),
+        state: document.getElementById('ship-state').value.trim(),
+        refs: document.getElementById('ship-refs').value.trim()
+      };
+
+      if (!addr.fullname || !addr.phone || !addr.street || !addr.zip || !addr.colonia || !addr.city || !addr.state) {
+        alert('Por favor completa todos los campos obligatorios (*) de la dirección de envío antes de continuar.');
+        setShippingFormVisible(true);
+        document.getElementById('ship-fullname').focus();
+        return null;
+      }
+      return addr;
+    }
+
+    function formatShippingAddress(addr) {
+      const parts = [
+        addr.street,
+        `Col. ${addr.colonia}`,
+        `CP ${addr.zip}`,
+        `${addr.city}, ${addr.state}`
+      ];
+      if (addr.refs) parts.push(`Ref: ${addr.refs}`);
+      return parts.join(', ');
+    }
+
+    function renderShippingSummary(addr) {
+      document.getElementById('ship-sum-recipient').textContent = `Recibe: ${addr.fullname}`;
+      document.getElementById('ship-sum-phone').textContent = `Tel: ${addr.phone}`;
+      document.getElementById('ship-sum-street').textContent = addr.street;
+      document.getElementById('ship-sum-colonia').textContent = `Col. ${addr.colonia} • C.P. ${addr.zip}`;
+      document.getElementById('ship-sum-location').textContent = `${addr.city}, ${addr.state}`;
+      document.getElementById('ship-sum-refs').textContent = addr.refs ? `Referencias: ${addr.refs}` : 'Sin referencias adicionales';
+    }
+
+    function setShippingFormVisible(showForm) {
+      const formBox = document.getElementById('shipping-form-box');
+      const summaryBox = document.getElementById('shipping-summary-box');
+      const toggleBtn = document.getElementById('btn-toggle-shipping');
+
+      if (showForm) {
+        formBox.classList.remove('hidden');
+        summaryBox.classList.add('hidden');
+        toggleBtn.classList.add('hidden');
+      } else {
+        formBox.classList.add('hidden');
+        summaryBox.classList.remove('hidden');
+        toggleBtn.classList.remove('hidden');
+      }
+    }
+
+    function saveShippingAddress() {
+      const addr = collectAndValidateShipping();
+      if (!addr) return;
+
+      savedShipping = addr;
+      currentOrderData.shippingAddress = addr;
+      localStorage.setItem('aurora_shipping', JSON.stringify(addr));
+      renderShippingSummary(addr);
+      setShippingFormVisible(false);
+    }
+
+    function toggleShippingEdit() {
+      setShippingFormVisible(true);
+    }
+
+    function modifyShippingFromSuccess() {
+      document.getElementById('success-view').classList.add('hidden');
+      document.getElementById('checkout-view').classList.remove('hidden');
+      setShippingFormVisible(true);
+      document.getElementById('shipping-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
     // 2. Control de Tarjeta 3D
     const creditCard = document.getElementById('creditCard');
     function toggleCardFlip() { creditCard.classList.toggle('is-flipped'); }
@@ -465,6 +655,14 @@
     function processOrder(e, method) {
       e.preventDefault();
 
+      const addr = collectAndValidateShipping();
+      if (!addr) return;
+      savedShipping = addr;
+      currentOrderData.shippingAddress = addr;
+      localStorage.setItem('aurora_shipping', JSON.stringify(addr));
+      renderShippingSummary(addr);
+      setShippingFormVisible(false);
+
       if (method === 'Tarjeta') {
         currentOrderData.clientName = document.getElementById('cardholder-name').value;
       } else if (method === 'PayPal') {
@@ -482,7 +680,8 @@
       document.getElementById('success-view').classList.remove('hidden');
 
       document.getElementById('success-tracking').textContent = currentOrderData.tracking;
-      document.getElementById('pdf-client-name').textContent = currentOrderData.clientName;
+      document.getElementById('pdf-client-name').textContent = `${currentOrderData.clientName} (Recibe: ${addr.fullname})`;
+      document.getElementById('pdf-shipping-address').textContent = `${formatShippingAddress(addr)} • Tel: ${addr.phone}`;
       document.getElementById('pdf-method-name').textContent = currentOrderData.paymentMethod;
       document.getElementById('pdf-total-amount').textContent = `$${currentOrderData.total.toLocaleString('es-MX', {minimumFractionDigits:2})} MXN`;
 
@@ -494,6 +693,7 @@
     function downloadPDFReceipt() {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF();
+      const addr = currentOrderData.shippingAddress || savedShipping;
 
       // Encabezado
       doc.setFont("helvetica", "bold");
@@ -508,24 +708,36 @@
       doc.setDrawColor(200, 200, 200);
       doc.line(20, 44, 190, 44);
 
-      // Datos del Comprador
+      // Datos del Comprador y Envío
       doc.setFont("helvetica", "bold");
-      doc.text("DATOS DE FACTURACIÓN Y PAGO:", 20, 52);
+      doc.text("DATOS DE FACTURACIÓN Y ENVÍO:", 20, 52);
       doc.setFont("helvetica", "normal");
       doc.text(`Cliente: ${currentOrderData.clientName}`, 20, 58);
-      doc.text(`Método de Pago: ${currentOrderData.paymentMethod}`, 20, 64);
-      doc.text(`Estado del Pago: Aprobado / Liquidado`, 20, 70);
+      let currentY = 64;
+      if (addr) {
+        doc.text(`Destinatario: ${addr.fullname} | Tel: ${addr.phone}`, 20, currentY);
+        currentY += 6;
+        const wrappedAddr = doc.splitTextToSize(`Domicilio: ${formatShippingAddress(addr)}`, 170);
+        doc.text(wrappedAddr, 20, currentY);
+        currentY += wrappedAddr.length * 6;
+      }
+      doc.text(`Método de Pago: ${currentOrderData.paymentMethod}`, 20, currentY);
+      currentY += 6;
+      doc.text(`Estado del Pago: Aprobado / Liquidado`, 20, currentY);
+      currentY += 6;
 
       // Tabla de Prendas
-      doc.line(20, 76, 190, 76);
+      doc.line(20, currentY, 190, currentY);
+      currentY += 6;
       doc.setFont("helvetica", "bold");
-      doc.text("DESCRIPCIÓN DE PRENDAS", 20, 82);
-      doc.text("TALLA", 120, 82);
-      doc.text("CANT", 145, 82);
-      doc.text("IMPORTE", 165, 82);
-      doc.line(20, 85, 190, 85);
+      doc.text("DESCRIPCIÓN DE PRENDAS", 20, currentY);
+      doc.text("TALLA", 120, currentY);
+      doc.text("CANT", 145, currentY);
+      doc.text("IMPORTE", 165, currentY);
+      currentY += 3;
+      doc.line(20, currentY, 190, currentY);
 
-      let y = 92;
+      let y = currentY + 7;
       doc.setFont("helvetica", "normal");
 
       currentOrderData.items.forEach(item => {
@@ -620,9 +832,13 @@
           currentUser = null;
           location.reload();
         };
-        // Autollenar titular de tarjeta si está disponible
+        // Autollenar titular de tarjeta y nombre de receptor si está disponible
         document.getElementById('cardholder-name').value = currentUser.name;
         document.getElementById('card-display-name').textContent = currentUser.name;
+        const shipNameInput = document.getElementById('ship-fullname');
+        if (shipNameInput && !shipNameInput.value) {
+          shipNameInput.value = currentUser.name;
+        }
       }
     }
   </script>
